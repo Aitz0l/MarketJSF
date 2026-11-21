@@ -6,26 +6,29 @@
 </h:head>
 <h:body>
 	<h:form>
-		<h:inputText />
-		<h:commandButton value="Bilatu" />
+		<h:inputText value="#{querySales.text}" />
+		<h:commandButton value="Bilatu" action="#{querySales.search()}" />
 
-		<p>Eskaintzak (Double-click eskaintza ikusteko)</p>
+		<p>Eskaintzak</p>
 
-		<p:dataTable emptyMessage="Ez da eskaintzarik aurkitu">
+		<p:dataTable var="s" value="#{querySales.sales}"
+			emptyMessage="Ez da eskaintzarik aurkitu">
 			<p:column headerText="Tituloa">
-				<h:outputText />
+				<h:outputText value="#{s.title}" />
 			</p:column>
 			<p:column headerText="Prezioa">
-				<h:outputText />
+				<h:outputText value="#{s.price}" />
 			</p:column>
 			<p:column headerText="Argitarapen eguna">
-				<h:outputText>
+				<h:outputText value="#{s.publicationDate}">
 					<f:convertDateTime pattern="dd-MM-yyyy" />
 				</h:outputText>
 			</p:column>
 			<p:column>
-				<p:commandButton value="Ikusi">
-				</p:commandButton>
+				<h:commandButton value="Ikusi">
+					<f:setPropertyActionListener value="#{s}"
+						target="#{querySales.selected}" />
+				</h:commandButton>
 			</p:column>
 		</p:dataTable>
 		<p>
@@ -33,5 +36,32 @@
 		</p>
 	</h:form>
 	<p:messages style="color:red" />
+
+	<p:dialog header="Eskaintzaren xehetasunak" widgetVar="saleDlg"
+		modal="true" resizable="false"
+		visible="#{querySales.selected != null}">
+		<h:form>
+			<h:panelGroup>
+				<h:panelGrid columns="2" cellpadding="4"
+					rendered="#{querySales.selected != null}">
+					<h:outputText value="Tituloa" />
+					<h:outputText value="#{querySales.selected.title}" />
+					<h:outputText value="Deskripzioa" />
+					<h:outputText value="#{querySales.selected.description}" />
+					<h:outputText value="Prezioa" />
+					<h:outputText value="#{querySales.selected.price}" />
+					<h:outputText value="Egoera" />
+					<h:outputText
+						value="#{querySales.statusText(querySales.selected.status)}" />
+					<h:outputText value="Argitarapen eguna" />
+					<h:outputText value="#{querySales.selected.publicationDate}">
+						<f:convertDateTime pattern="dd-MM-yyyy" />
+					</h:outputText>
+				</h:panelGrid>
+				<h:graphicImage url="/sale-images/#{querySales.selected.file}"
+					rendered="#{querySales.selected != null and not empty querySales.selected.file}" />
+			</h:panelGroup>
+		</h:form>
+	</p:dialog>
 </h:body>
 </html>

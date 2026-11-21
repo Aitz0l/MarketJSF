@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" xmlns:h="jakarta.faces.html"
+	xmlns:f="jakarta.faces.core" xmlns:p="primefaces">
+<h:head>
+	<title>MarketJSF - Eskaintzak kontsultatu</title>
+</h:head>
+<h:body>
+	<h:form>
+		<h:inputText />
+		<h:commandButton value="Bilatu" />
+
+		<p>Eskaintzak (Double-click eskaintza ikusteko)</p>
+
+		<p:dataTable emptyMessage="Ez da eskaintzarik aurkitu">
+			<p:column headerText="Tituloa">
+				<h:outputText />
+			</p:column>
+			<p:column headerText="Prezioa">
+				<h:outputText />
+			</p:column>
+			<p:column headerText="Argitarapen eguna">
+				<h:outputText>
+					<f:convertDateTime pattern="dd-MM-yyyy" />
+				</h:outputText>
+			</p:column>
+			<p:column>
+				<p:commandButton value="Ikusi">
+				</p:commandButton>
+			</p:column>
+		</p:dataTable>
+		<p>
+			<h:commandButton value="Itxi" action="main.xhtml" immediate="true" />
+		</p>
+	</h:form>
+	<p:messages style="color:red" />
+</h:body>
+</html>

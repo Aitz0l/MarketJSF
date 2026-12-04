@@ -1,0 +1,30 @@
+package businessLogic;
+
+import java.awt.Image;
+import java.io.File;
+import java.util.Date;
+import java.util.List;
+
+import domain.Sale;
+import exceptions.MustBeLaterThanTodayException;
+import exceptions.ParamNullException;
+import exceptions.SaleAlreadyExistException;
+
+/**
+ * Negozioaren logikaren interfazea. JAX-WS anotazioak (@WebService, @WebMethod)
+ * kenduta: negozioaren logika web zerbitzarian dago, JSF beanek zuzenean erabiltzen dute.
+ */
+public interface BLFacade {
+
+	public Sale createSale(String title, String description, int status, float price, Date pubDate,
+			String sellerEmail, File file)
+			throws ParamNullException, MustBeLaterThanTodayException, SaleAlreadyExistException;
+
+	public List<Sale> getSales(String desc);
+
+	public List<Sale> getPublishedSales(String desc, Date pubDate);
+
+	public void initializeBD();
+
+	public Image downloadImage(String imageName);
+}

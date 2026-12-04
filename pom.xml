@@ -60,7 +60,6 @@
 			<groupId>jakarta.enterprise</groupId>
 			<artifactId>jakarta.enterprise.cdi-api</artifactId>
 			<version>${cdi.version}</version>
-			<scope>provided</scope>
 		</dependency>
 		<!--
 			CDI-ren inplementazioa (Weld). Tomcat-ek ez du CDI ematen
@@ -68,8 +67,26 @@
 		-->
 		<dependency>
 			<groupId>org.jboss.weld.servlet</groupId>
-			<artifactId>weld-servlet-shaded</artifactId>
+			<artifactId>weld-servlet-core</artifactId>
 			<version>${weld.version}</version>
+		</dependency>
+		<!-- Hibernate (JPA inplementazioa) -->
+		<dependency>
+			<groupId>org.hibernate.orm</groupId>
+			<artifactId>hibernate-core</artifactId>
+			<version>7.4.16.Final</version>
+		</dependency>
+		<!-- MariaDB JDBC driverra -->
+		<dependency>
+			<groupId>org.mariadb.jdbc</groupId>
+			<artifactId>mariadb-java-client</artifactId>
+			<version>3.5.0</version>
+		</dependency>
+		<!-- Hibernate 7 honakoa behar du: JBoss Logging 3.6 -->
+		<dependency>
+			<groupId>org.jboss.logging</groupId>
+			<artifactId>jboss-logging</artifactId>
+			<version>3.6.1.Final</version>
 		</dependency>
 		<!-- Probak: 'test' eremua, ez da WAR-ren sartzen -->
 		<dependency>

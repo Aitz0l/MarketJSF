@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" xmlns:h="jakarta.faces.html">
+<h:head>
+	<title>MarketJSF - Saioa hasi</title>
+</h:head>
+<h:body>
+	<h:form>
+		<table>
+			<tr>
+				<td>Izena</td>
+				<td><h:inputText value="#{login.name}" required="true"
+						requiredMessage="Izena beharrezkoa da" /></td>
+			</tr>
+			<tr>
+				<td>Pasahitza</td>
+				<td><h:inputSecret value="#{login.password}" required="true"
+						requiredMessage="Pasahitza beharrezkoa da" /></td>
+			</tr>
+		</table>
+		<p>
+			<h:commandButton value="Saioa hasi" action="#{login.login()}" />
+			<h:commandButton value="Itxi" action="main.xhtml" immediate="true" />
+		</p>
+		<h:messages style="color:red" />
+	</h:form>
+</h:body>
+</html>

@@ -15,6 +15,7 @@ import businessLogic.BLFacade;
 import jakarta.enterprise.context.RequestScoped;
 import jakarta.faces.application.FacesMessage;
 import jakarta.faces.context.FacesContext;
+import jakarta.inject.Inject;
 import jakarta.inject.Named;
 import jakarta.servlet.http.Part;
 
@@ -27,7 +28,8 @@ public class CreateSaleBean {
 	private int status;
 	private Date pubDate;
 	private Part image;
-	private String sellerEmail = "seller3@gmail.com";
+	@Inject
+	private UserSessionBean userSession;
 	private List<SaleStatus> statusList;
 
 	public CreateSaleBean() {
@@ -39,11 +41,16 @@ public class CreateSaleBean {
 	}
 
 	public String createSale() {
+		if (!userSession.isLoggedIn()) {
+			FacesContext.getCurrentInstance().addMessage(null, new FacesMessage(FacesMessage.SEVERITY_ERROR,
+					"Saioa hasi behar duzu eskaintza bat sortzeko", null));
+			return null;
+		}
 		try {
 			File file = saveImageToTemp();
 			BLFacade facade = FacadeBean.getBusinessLogic();
 
-			facade.createSale(title, description, status, price, pubDate, sellerEmail, file);
+			facade.createSale(title, description, status, price, pubDate, userSession.getEmail(), file);
 
 			FacesContext.getCurrentInstance().addMessage(null,
 					new FacesMessage(FacesMessage.SEVERITY_INFO, "Eskaintza sortuta", null));
@@ -119,14 +126,6 @@ public class CreateSaleBean {
 
 	public void setImage(Part image) {
 		this.image = image;
-	}
-
-	public String getSellerEmail() {
-		return sellerEmail;
-	}
-
-	public void setSellerEmail(String sellerEmail) {
-		this.sellerEmail = sellerEmail;
 	}
 
 	public List<SaleStatus> getStatusList() {

@@ -8,6 +8,7 @@ import java.util.List;
 import java.util.Objects;
 
 import jakarta.persistence.CascadeType;
+import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
 import jakarta.persistence.Id;
 import jakarta.persistence.OneToMany;
@@ -28,6 +29,7 @@ public class Seller implements Serializable {
 
 	@Id
 	private String email;
+	@Column(unique = true)
 	private String name;
 	private String password;
 

@@ -11,6 +11,7 @@ import javax.imageio.ImageIO;
 
 import dataAccess.HibernateDataAccess;
 import domain.Sale;
+import domain.Seller;
 import exceptions.MustBeLaterThanTodayException;
 import exceptions.ParamNullException;
 import exceptions.SaleAlreadyExistException;
@@ -75,5 +76,10 @@ public class BLFacadeImplementation implements BLFacade {
 	@Override
 	public boolean register(String name, String email, String password) {
 		return dbManager.register(name, email, password);
+	}
+
+	@Override
+	public Seller login(String name, String password) {
+		return dbManager.login(name, password);
 	}
 }

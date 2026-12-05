@@ -201,13 +201,38 @@ public class HibernateDataAccess {
 		EntityManager em = JPAUtil.getEntityManager();
 		try {
 			em.getTransaction().begin();
-			if (em.find(Seller.class, email) != null) {
+			Long n = em
+					.createQuery("SELECT COUNT(s) FROM Seller s WHERE s.email = :email OR s.name = :name", Long.class)
+					.setParameter("email", email).setParameter("name", name).getSingleResult();
+			if (n > 0) {
 				em.getTransaction().rollback();
 				return false;
 			}
 			em.persist(new Seller(email, name, password));
 			em.getTransaction().commit();
 			return true;
+		} catch (Exception e) {
+			if (em.getTransaction().isActive()) {
+				em.getTransaction().rollback();
+			}
+			throw e;
+		} finally {
+			em.close();
+		}
+	}
+
+	/** Saltzailea itzultzen du email eta pasahitza zuzenak badira; bestela null. */
+	public Seller login(String name, String password) {
+		EntityManager em = JPAUtil.getEntityManager();
+		try {
+			em.getTransaction().begin();
+			List<Seller> result = em.createQuery("SELECT s FROM Seller s WHERE s.name = :name", Seller.class)
+					.setParameter("name", name).getResultList();
+			em.getTransaction().commit();
+			if (result.isEmpty() || !password.equals(result.get(0).getPassword())) {
+				return null;
+			}
+			return result.get(0);
 		} catch (Exception e) {
 			if (em.getTransaction().isActive()) {
 				em.getTransaction().rollback();

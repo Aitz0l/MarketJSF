@@ -6,6 +6,7 @@ import java.util.Date;
 import java.util.List;
 
 import domain.Sale;
+import domain.Seller;
 import exceptions.MustBeLaterThanTodayException;
 import exceptions.ParamNullException;
 import exceptions.SaleAlreadyExistException;
@@ -29,4 +30,6 @@ public interface BLFacade {
 	public Image downloadImage(String imageName);
 
 	public boolean register(String name, String email, String password);
+
+	public Seller login(String name, String password);
 }

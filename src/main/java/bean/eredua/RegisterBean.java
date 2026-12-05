@@ -26,8 +26,8 @@ public class RegisterBean {
 			BLFacade facade = FacadeBean.getBusinessLogic();
 			boolean ok = facade.register(name.trim(), email.trim(), password);
 			if (!ok) {
-				ctx.addMessage(null,
-						new FacesMessage(FacesMessage.SEVERITY_ERROR, "Emaila aurretik erregistratuta dago", null));
+				ctx.addMessage(null, new FacesMessage(FacesMessage.SEVERITY_ERROR,
+						"Izen edo email hori jada erregistratuta dago", null));
 				return null;
 			}
 			ctx.addMessage(null, new FacesMessage(FacesMessage.SEVERITY_INFO, "Erregistroa ondo egin da", null));

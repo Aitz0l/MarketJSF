@@ -5,11 +5,19 @@
 </h:head>
 <h:body>
 	<h2>Aukeratu</h2>
+	<h:outputText value="Kaixo, #{userSession.name}"
+		rendered="#{userSession.loggedIn}" />
 	<h:form>
-		<h:commandButton value="Eskaintza sortu" action="createSale.xhtml" />
+		<h:commandButton value="Saioa hasi" action="login.xhtml"
+			rendered="#{!userSession.loggedIn}" />
+		<h:commandButton value="Erregistratu" action="register.xhtml"
+			rendered="#{!userSession.loggedIn}" />
+		<h:commandButton value="Eskaintza sortu" action="createSale.xhtml"
+			rendered="#{userSession.loggedIn}" />
 		<h:commandButton value="Eskaintzak kontsultatu"
 			action="querySales.xhtml" />
-		<h:commandButton value="Erregistratu" action="register.xhtml" />
+		<h:commandButton value="Saioa itxi" action="#{userSession.logout()}"
+			rendered="#{userSession.loggedIn}" />
 	</h:form>
 	<h:messages style="color:red" />
 </h:body>

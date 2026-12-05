@@ -58,9 +58,9 @@ public class HibernateDataAccess {
 			em.createQuery("DELETE FROM Sale").executeUpdate();
 			em.createQuery("DELETE FROM Seller").executeUpdate();
 
-			Seller seller1 = new Seller("seller1@gmail.com", "Aitor Fernandez");
-			Seller seller2 = new Seller("seller22@gmail.com", "Ane Gaztañaga");
-			Seller seller3 = new Seller("seller3@gmail.com", "Test Seller");
+			Seller seller1 = new Seller("seller1@gmail.com", "Aitor Fernandez", "aurrera");
+			Seller seller2 = new Seller("seller22@gmail.com", "Ane Gaztañaga", "aurrera");
+			Seller seller3 = new Seller("seller3@gmail.com", "Test Seller", "aurrera");
 
 			Date today = UtilDate.trim(new Date());
 
@@ -191,5 +191,30 @@ public class HibernateDataAccess {
 		g.drawImage(originalImage, 0, 0, baseSize, baseSize, null);
 		g.dispose();
 		return resizedImage;
+	}
+
+	/**
+	 * Saltzaile berri bat erregistratzen du. false itzultzen du email hori
+	 * existitzen bada.
+	 */
+	public boolean register(String name, String email, String password) {
+		EntityManager em = JPAUtil.getEntityManager();
+		try {
+			em.getTransaction().begin();
+			if (em.find(Seller.class, email) != null) {
+				em.getTransaction().rollback();
+				return false;
+			}
+			em.persist(new Seller(email, name, password));
+			em.getTransaction().commit();
+			return true;
+		} catch (Exception e) {
+			if (em.getTransaction().isActive()) {
+				em.getTransaction().rollback();
+			}
+			throw e;
+		} finally {
+			em.close();
+		}
 	}
 }

@@ -29,6 +29,7 @@ public class Seller implements Serializable {
 	@Id
 	private String email;
 	private String name;
+	private String password;
 
 	@OneToMany(mappedBy = "seller", cascade = CascadeType.PERSIST)
 	private List<Sale> sales = new ArrayList<Sale>();
@@ -36,9 +37,10 @@ public class Seller implements Serializable {
 	public Seller() {
 	}
 
-	public Seller(String email, String name) {
+	public Seller(String email, String name, String password) {
 		this.email = email;
 		this.name = name;
+		this.password = password;
 	}
 
 	public String getEmail() {
@@ -57,6 +59,14 @@ public class Seller implements Serializable {
 		this.name = name;
 	}
 
+	public String getPassword() {
+		return password;
+	}
+
+	public void setPassword(String password) {
+		this.password = password;
+	}
+
 	public List<Sale> getSales() {
 		return sales;
 	}
@@ -66,7 +76,8 @@ public class Seller implements Serializable {
 	}
 
 	public String toString() {
-		// sales ez da inprimatzen: LAZY denez, EntityManager itxita badago errorea emango luke
+		// sales ez da inprimatzen: LAZY denez, EntityManager itxita badago errorea
+		// emango luke
 		return email + ";" + name;
 	}
 

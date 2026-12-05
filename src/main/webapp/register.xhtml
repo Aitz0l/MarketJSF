@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" xmlns:h="jakarta.faces.html"
+	xmlns:f="jakarta.faces.core">
+<h:head>
+	<title>MarketJSF - Erregistratu</title>
+</h:head>
+<h:body>
+	<h:form>
+		<table>
+			<tr>
+				<td>Izena</td>
+				<td><h:inputText value="#{register.name}" required="true"
+						requiredMessage="Izena beharrezkoa da" /></td>
+			</tr>
+			<tr>
+				<td>Emaila</td>
+				<td><h:inputText value="#{register.email}" required="true"
+						requiredMessage="Emaila beharrezkoa da">
+						<f:validateRegex pattern="[^@\s]+@[^@\s]+\.[^@\s]+" />
+					</h:inputText></td>
+			</tr>
+			<tr>
+				<td>Pasahitza</td>
+				<td><h:inputSecret value="#{register.password}" required="true"
+						requiredMessage="Pasahitza beharrezkoa da" /></td>
+			</tr>
+			<tr>
+				<td>Pasahitza berretsi</td>
+				<td><h:inputSecret value="#{register.confirmPassword}"
+						required="true" requiredMessage="Pasahitza berretsi behar da" /></td>
+			</tr>
+		</table>
+		<p>
+			<h:commandButton value="Erregistratu" action="#{register.register()}" />
+			<h:commandButton value="Itxi" action="main.xhtml" immediate="true" />
+		</p>
+		<h:messages style="color:red" />
+	</h:form>
+</h:body>
+</html>

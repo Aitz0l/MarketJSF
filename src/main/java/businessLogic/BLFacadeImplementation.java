@@ -16,9 +16,9 @@ import exceptions.ParamNullException;
 import exceptions.SaleAlreadyExistException;
 
 /**
- * Aldatu den gauza bakarra datuen atzipen klasea da: DataAccess (ObjectDB) ordez
- * HibernateDataAccess. HibernateDataAccess-ek transakzio bakoitza berak kudeatzen du,
- * beraz ez da beharrezkoa open()/close() deitzea.
+ * Aldatu den gauza bakarra datuen atzipen klasea da: DataAccess (ObjectDB)
+ * ordez HibernateDataAccess. HibernateDataAccess-ek transakzio bakoitza berak
+ * kudeatzen du, beraz ez da beharrezkoa open()/close() deitzea.
  */
 public class BLFacadeImplementation implements BLFacade {
 
@@ -37,9 +37,8 @@ public class BLFacadeImplementation implements BLFacade {
 	}
 
 	@Override
-	public Sale createSale(String title, String description, int status, float price, Date pubDate,
-			String sellerEmail, File file)
-			throws ParamNullException, MustBeLaterThanTodayException, SaleAlreadyExistException {
+	public Sale createSale(String title, String description, int status, float price, Date pubDate, String sellerEmail,
+			File file) throws ParamNullException, MustBeLaterThanTodayException, SaleAlreadyExistException {
 		return dbManager.createSale(title, description, status, price, pubDate, sellerEmail, file);
 	}
 
@@ -71,5 +70,10 @@ public class BLFacadeImplementation implements BLFacade {
 			e.printStackTrace();
 			return null;
 		}
+	}
+
+	@Override
+	public boolean register(String name, String email, String password) {
+		return dbManager.register(name, email, password);
 	}
 }

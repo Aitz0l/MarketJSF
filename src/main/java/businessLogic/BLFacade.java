@@ -12,13 +12,13 @@ import exceptions.SaleAlreadyExistException;
 
 /**
  * Negozioaren logikaren interfazea. JAX-WS anotazioak (@WebService, @WebMethod)
- * kenduta: negozioaren logika web zerbitzarian dago, JSF beanek zuzenean erabiltzen dute.
+ * kenduta: negozioaren logika web zerbitzarian dago, JSF beanek zuzenean
+ * erabiltzen dute.
  */
 public interface BLFacade {
 
-	public Sale createSale(String title, String description, int status, float price, Date pubDate,
-			String sellerEmail, File file)
-			throws ParamNullException, MustBeLaterThanTodayException, SaleAlreadyExistException;
+	public Sale createSale(String title, String description, int status, float price, Date pubDate, String sellerEmail,
+			File file) throws ParamNullException, MustBeLaterThanTodayException, SaleAlreadyExistException;
 
 	public List<Sale> getSales(String desc);
 
@@ -27,4 +27,6 @@ public interface BLFacade {
 	public void initializeBD();
 
 	public Image downloadImage(String imageName);
+
+	public boolean register(String name, String email, String password);
 }

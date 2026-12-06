@@ -13,6 +13,7 @@ import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
 import jakarta.persistence.ManyToOne;
+import jakarta.persistence.OneToOne;
 
 /*
  * Aldaketak market proiektuarekin alderatuta:
@@ -37,6 +38,11 @@ public class Sale implements Serializable {
 
 	@ManyToOne
 	private Seller seller;
+
+	// Alderantzizko aldea: erosketaren jabea Purchase.sale da. null bada, eskaintza
+	// ez da saldu.
+	@OneToOne(mappedBy = "sale")
+	private Purchase purchase;
 
 	public Sale() {
 	}
@@ -119,6 +125,18 @@ public class Sale implements Serializable {
 
 	public String getFile() {
 		return fileName;
+	}
+
+	public Purchase getPurchase() {
+		return purchase;
+	}
+
+	public void setPurchase(Purchase purchase) {
+		this.purchase = purchase;
+	}
+
+	public boolean isSold() {
+		return purchase != null;
 	}
 
 	public String toString() {

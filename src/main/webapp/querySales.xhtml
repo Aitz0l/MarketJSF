@@ -24,6 +24,9 @@
 					<f:convertDateTime pattern="dd-MM-yyyy" />
 				</h:outputText>
 			</p:column>
+			<p:column headerText="Salmenta">
+				<h:outputText value="#{s.sold ? 'Saldua' : 'Eskuragarri'}" />
+			</p:column>
 			<p:column>
 				<h:commandButton value="Ikusi">
 					<f:setPropertyActionListener value="#{s}"
@@ -57,9 +60,15 @@
 					<h:outputText value="#{querySales.selected.publicationDate}">
 						<f:convertDateTime pattern="dd-MM-yyyy" />
 					</h:outputText>
+					<h:outputText value="Salmenta" />
+					<h:outputText
+						value="#{querySales.selected.sold ? 'Saldua' : 'Eskuragarri'}" />
 				</h:panelGrid>
 				<h:graphicImage url="/sale-images/#{querySales.selected.file}"
 					rendered="#{querySales.selected != null and not empty querySales.selected.file}" />
+				<h:commandButton value="Erosi" action="#{querySales.buy()}"
+					rendered="#{userSession.loggedIn and querySales.selected != null and not querySales.selected.sold and querySales.selected.seller.email ne userSession.email}"
+					onclick="if (!confirm('Ziur zaude eskaintza hau erosi nahi duzula?')) return false" />
 			</h:panelGroup>
 		</h:form>
 	</p:dialog>

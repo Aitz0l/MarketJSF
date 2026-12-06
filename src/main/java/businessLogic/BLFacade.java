@@ -5,11 +5,14 @@ import java.io.File;
 import java.util.Date;
 import java.util.List;
 
+import domain.Purchase;
 import domain.Sale;
 import domain.Seller;
 import exceptions.MustBeLaterThanTodayException;
+import exceptions.OwnSaleException;
 import exceptions.ParamNullException;
 import exceptions.SaleAlreadyExistException;
+import exceptions.SaleAlreadySoldException;
 
 /**
  * Negozioaren logikaren interfazea. JAX-WS anotazioak (@WebService, @WebMethod)
@@ -32,4 +35,7 @@ public interface BLFacade {
 	public boolean register(String name, String email, String password);
 
 	public Seller login(String name, String password);
+
+	public Purchase buySale(String buyerEmail, Integer saleNumber)
+			throws ParamNullException, OwnSaleException, SaleAlreadySoldException;
 }

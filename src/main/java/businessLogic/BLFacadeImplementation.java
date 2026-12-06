@@ -10,11 +10,14 @@ import java.util.List;
 import javax.imageio.ImageIO;
 
 import dataAccess.HibernateDataAccess;
+import domain.Purchase;
 import domain.Sale;
 import domain.Seller;
 import exceptions.MustBeLaterThanTodayException;
+import exceptions.OwnSaleException;
 import exceptions.ParamNullException;
 import exceptions.SaleAlreadyExistException;
+import exceptions.SaleAlreadySoldException;
 
 /**
  * Aldatu den gauza bakarra datuen atzipen klasea da: DataAccess (ObjectDB)
@@ -81,5 +84,11 @@ public class BLFacadeImplementation implements BLFacade {
 	@Override
 	public Seller login(String name, String password) {
 		return dbManager.login(name, password);
+	}
+
+	@Override
+	public Purchase buySale(String buyerEmail, Integer saleNumber)
+			throws ParamNullException, OwnSaleException, SaleAlreadySoldException {
+		return dbManager.buySale(buyerEmail, saleNumber);
 	}
 }

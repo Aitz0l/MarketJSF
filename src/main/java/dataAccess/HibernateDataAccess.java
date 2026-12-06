@@ -10,11 +10,14 @@ import java.util.List;
 import javax.imageio.ImageIO;
 
 import configuration.UtilDate;
+import domain.Purchase;
 import domain.Sale;
 import domain.Seller;
 import exceptions.MustBeLaterThanTodayException;
+import exceptions.OwnSaleException;
 import exceptions.ParamNullException;
 import exceptions.SaleAlreadyExistException;
+import exceptions.SaleAlreadySoldException;
 import jakarta.persistence.EntityManager;
 import jakarta.persistence.TypedQuery;
 
@@ -55,6 +58,7 @@ public class HibernateDataAccess {
 			em.getTransaction().begin();
 
 			// Lehenengo Sale (FK dutenak) eta gero Seller
+			em.createQuery("DELETE FROM Purchase").executeUpdate();
 			em.createQuery("DELETE FROM Sale").executeUpdate();
 			em.createQuery("DELETE FROM Seller").executeUpdate();
 
@@ -137,7 +141,8 @@ public class HibernateDataAccess {
 		EntityManager em = JPAUtil.getEntityManager();
 		try {
 			em.getTransaction().begin();
-			TypedQuery<Sale> query = em.createQuery("SELECT s FROM Sale s WHERE s.title LIKE :title", Sale.class);
+			TypedQuery<Sale> query = em.createQuery(
+					"SELECT s FROM Sale s LEFT JOIN FETCH s.purchase WHERE s.title LIKE :title", Sale.class);
 			query.setParameter("title", "%" + (desc == null ? "" : desc) + "%");
 			List<Sale> sales = query.getResultList();
 			em.getTransaction().commit();
@@ -158,7 +163,8 @@ public class HibernateDataAccess {
 		try {
 			em.getTransaction().begin();
 			TypedQuery<Sale> query = em.createQuery(
-					"SELECT s FROM Sale s WHERE s.title LIKE :title AND s.pubDate <= :pubDate", Sale.class);
+					"SELECT s FROM Sale s LEFT JOIN FETCH s.purchase WHERE s.title LIKE :title AND s.pubDate <= :pubDate",
+					Sale.class);
 			query.setParameter("title", "%" + (desc == null ? "" : desc) + "%");
 			query.setParameter("pubDate", pubDate);
 			List<Sale> sales = query.getResultList();
@@ -233,6 +239,47 @@ public class HibernateDataAccess {
 				return null;
 			}
 			return result.get(0);
+		} catch (Exception e) {
+			if (em.getTransaction().isActive()) {
+				em.getTransaction().rollback();
+			}
+			throw e;
+		} finally {
+			em.close();
+		}
+	}
+
+	public Purchase buySale(String buyerEmail, Integer saleNumber)
+			throws ParamNullException, OwnSaleException, SaleAlreadySoldException {
+		System.out.println(">> HibernateDataAccess: buySale=> buyer=" + buyerEmail + " sale=" + saleNumber);
+
+		if (buyerEmail == null || saleNumber == null) {
+			throw new ParamNullException("ERROR, parametroak ezin dira null izan");
+		}
+
+		EntityManager em = JPAUtil.getEntityManager();
+		try {
+			em.getTransaction().begin();
+
+			Seller buyer = em.find(Seller.class, buyerEmail);
+			Sale sale = em.find(Sale.class, saleNumber);
+			if (buyer == null || sale == null) {
+				throw new ParamNullException("ERROR, eroslea edo eskaintza ez da existitzen");
+			}
+			if (sale.getSeller().getEmail().equals(buyerEmail)) {
+				throw new OwnSaleException("ERROR, ezin duzu zure eskaintza propioa erosi");
+			}
+			if (sale.isSold()) {
+				throw new SaleAlreadySoldException("ERROR, eskaintza hau dagoeneko saldu da");
+			}
+
+			Purchase purchase = new Purchase(buyer, sale, new Date());
+			sale.setPurchase(purchase);
+			em.persist(purchase);
+
+			em.getTransaction().commit();
+			System.out.println("purchase stored " + purchase);
+			return purchase;
 		} catch (Exception e) {
 			if (em.getTransaction().isActive()) {
 				em.getTransaction().rollback();

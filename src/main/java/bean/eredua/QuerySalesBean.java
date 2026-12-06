@@ -24,6 +24,8 @@ public class QuerySalesBean implements Serializable {
 
 	@Inject
 	private CreateSaleBean createSaleBean;
+	@Inject
+	private UserSessionBean userSession;
 
 	public void search() {
 		selected = null;
@@ -34,6 +36,23 @@ public class QuerySalesBean implements Serializable {
 			sales = new ArrayList<>();
 			FacesContext.getCurrentInstance().addMessage(null,
 					new FacesMessage(FacesMessage.SEVERITY_ERROR, "Errorea bilatzean: " + e.getMessage(), null));
+		}
+	}
+
+	public void buy() {
+		FacesContext ctx = FacesContext.getCurrentInstance();
+		if (!userSession.isLoggedIn()) {
+			ctx.addMessage(null, new FacesMessage(FacesMessage.SEVERITY_ERROR, "Saioa hasi behar duzu erosteko", null));
+			return;
+		}
+		try {
+			FacadeBean.getBusinessLogic().buySale(userSession.getEmail(), selected.getSaleNumber());
+			search(); // zerrenda eguneratzen du eta selected = null uzten du
+			ctx.addMessage(null, new FacesMessage(FacesMessage.SEVERITY_INFO, "Erosketa ondo egin da", null));
+		} catch (Exception e) {
+			String msg = (e.getMessage() != null) ? e.getMessage() : e.getClass().getSimpleName();
+			search(); // beste norbaitek lehenago erosi badu, zerrenda eguneratuta geratzen da
+			ctx.addMessage(null, new FacesMessage(FacesMessage.SEVERITY_ERROR, msg, null));
 		}
 	}
 

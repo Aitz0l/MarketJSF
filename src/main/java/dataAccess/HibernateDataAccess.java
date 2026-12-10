@@ -289,4 +289,32 @@ public class HibernateDataAccess {
 			em.close();
 		}
 	}
+
+	/**
+	 * Erosle baten erosketak itzultzen ditu (tituluan desc duten eskaintzenak),
+	 * berriena lehenengo.
+	 */
+	public List<Purchase> getPurchases(String buyerEmail, String desc) {
+		System.out.println(">> HibernateDataAccess: getPurchases=> buyer=" + buyerEmail + " desc=" + desc);
+		EntityManager em = JPAUtil.getEntityManager();
+		try {
+			em.getTransaction().begin();
+			TypedQuery<Purchase> query = em.createQuery(
+					"SELECT p FROM Purchase p JOIN FETCH p.sale s JOIN FETCH s.seller "
+							+ "WHERE p.buyer.email = :email AND s.title LIKE :title ORDER BY p.purchaseDate DESC",
+					Purchase.class);
+			query.setParameter("email", buyerEmail);
+			query.setParameter("title", "%" + (desc == null ? "" : desc) + "%");
+			List<Purchase> purchases = query.getResultList();
+			em.getTransaction().commit();
+			return purchases;
+		} catch (Exception e) {
+			if (em.getTransaction().isActive()) {
+				em.getTransaction().rollback();
+			}
+			throw e;
+		} finally {
+			em.close();
+		}
+	}
 }

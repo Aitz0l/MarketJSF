@@ -91,4 +91,9 @@ public class BLFacadeImplementation implements BLFacade {
 			throws ParamNullException, OwnSaleException, SaleAlreadySoldException {
 		return dbManager.buySale(buyerEmail, saleNumber);
 	}
+
+	@Override
+	public List<Purchase> getPurchases(String buyerEmail, String desc) {
+		return dbManager.getPurchases(buyerEmail, desc);
+	}
 }

@@ -38,4 +38,6 @@ public interface BLFacade {
 
 	public Purchase buySale(String buyerEmail, Integer saleNumber)
 			throws ParamNullException, OwnSaleException, SaleAlreadySoldException;
+
+	public List<Purchase> getPurchases(String buyerEmail, String desc);
 }

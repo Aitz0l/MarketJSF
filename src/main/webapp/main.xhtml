@@ -16,6 +16,8 @@
 			rendered="#{userSession.loggedIn}" />
 		<h:commandButton value="Eskaintzak kontsultatu"
 			action="querySales.xhtml" />
+		<h:commandButton value="Nire erosketak" action="myPurchases.xhtml"
+			rendered="#{userSession.loggedIn}" />
 		<h:commandButton value="Saioa itxi" action="#{userSession.logout()}"
 			rendered="#{userSession.loggedIn}" />
 	</h:form>

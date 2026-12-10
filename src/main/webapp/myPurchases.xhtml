@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" xmlns:h="jakarta.faces.html"
+	xmlns:f="jakarta.faces.core" xmlns:p="primefaces">
+<f:metadata>
+	<f:viewAction action="#{userSession.requireLogin()}" />
+</f:metadata>
+<h:head>
+	<title>MarketJSF - Nire erosketak</title>
+</h:head>
+<h:body>
+	<h2>Nire erosketak</h2>
+	<h:form>
+		<h:inputText value="#{myPurchases.text}" />
+		<h:commandButton value="Bilatu" action="#{myPurchases.search()}" />
+
+		<p>Erosketak</p>
+
+		<p:dataTable var="p" value="#{myPurchases.purchases}"
+			emptyMessage="Ez da erosketarik aurkitu">
+			<p:column headerText="Tituloa">
+				<h:outputText value="#{p.sale.title}" />
+			</p:column>
+			<p:column headerText="Prezioa">
+				<h:outputText value="#{p.sale.price}" />
+			</p:column>
+			<p:column headerText="Saltzailea">
+				<h:outputText value="#{p.sale.seller.name}" />
+			</p:column>
+			<p:column headerText="Erosketa data">
+				<h:outputText value="#{p.purchaseDate}">
+					<f:convertDateTime pattern="dd-MM-yyyy HH:mm" />
+				</h:outputText>
+			</p:column>
+			<p:column>
+				<h:commandButton value="Ikusi">
+					<f:setPropertyActionListener value="#{p}"
+						target="#{myPurchases.selected}" />
+				</h:commandButton>
+			</p:column>
+		</p:dataTable>
+		<p>
+			<h:commandButton value="Itxi" action="main.xhtml" immediate="true" />
+		</p>
+	</h:form>
+	<p:messages style="color:red" />
+
+	<p:dialog header="Erosketaren xehetasunak" widgetVar="purchaseDlg"
+		modal="true" resizable="false"
+		visible="#{myPurchases.selected != null}">
+		<h:form>
+			<h:panelGroup>
+				<h:panelGrid columns="2" cellpadding="4"
+					rendered="#{myPurchases.selected != null}">
+					<h:outputText value="Tituloa" />
+					<h:outputText value="#{myPurchases.selected.sale.title}" />
+					<h:outputText value="Deskripzioa" />
+					<h:outputText value="#{myPurchases.selected.sale.description}" />
+					<h:outputText value="Prezioa" />
+					<h:outputText value="#{myPurchases.selected.sale.price}" />
+					<h:outputText value="Egoera" />
+					<h:outputText
+						value="#{myPurchases.statusText(myPurchases.selected.sale.status)}" />
+					<h:outputText value="Saltzailea" />
+					<h:outputText value="#{myPurchases.selected.sale.seller.name}" />
+					<h:outputText value="Argitarapen eguna" />
+					<h:outputText value="#{myPurchases.selected.sale.publicationDate}">
+						<f:convertDateTime pattern="dd-MM-yyyy" />
+					</h:outputText>
+					<h:outputText value="Erosketa data" />
+					<h:outputText value="#{myPurchases.selected.purchaseDate}">
+						<f:convertDateTime pattern="dd-MM-yyyy HH:mm" />
+					</h:outputText>
+				</h:panelGrid>
+				<h:graphicImage url="/sale-images/#{myPurchases.selected.sale.file}"
+					rendered="#{myPurchases.selected != null and not empty myPurchases.selected.sale.file}" />
+			</h:panelGroup>
+		</h:form>
+	</p:dialog>
+</h:body>
+</html>

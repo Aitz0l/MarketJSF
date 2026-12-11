@@ -3,14 +3,19 @@
 	xmlns:f="jakarta.faces.core" xmlns:p="primefaces">
 <h:head>
 	<title>MarketJSF - Eskaintzak kontsultatu</title>
+	<f:facet name="last">
+		<h:outputStylesheet library="css" name="style.css" />
+	</f:facet>
 </h:head>
 <h:body>
 	<h2>Eskaintzak kontsultatu</h2>
 	<h:form>
-		<h:inputText value="#{querySales.text}" />
-		<h:commandButton value="Bilatu" action="#{querySales.search()}" />
+		<h:panelGroup layout="block" styleClass="searchbar">
+			<h:inputText value="#{querySales.text}" />
+			<h:commandButton value="Bilatu" action="#{querySales.search()}" />
+		</h:panelGroup>
 
-		<p>Eskaintzak</p>
+		<h3 class="section">Eskaintzak</h3>
 
 		<p:dataTable var="s" value="#{querySales.sales}"
 			emptyMessage="Ez da eskaintzarik aurkitu">
@@ -26,7 +31,8 @@
 				</h:outputText>
 			</p:column>
 			<p:column headerText="Salmenta">
-				<h:outputText value="#{s.sold ? 'Saldua' : 'Eskuragarri'}" />
+				<h:outputText value="#{s.sold ? 'Saldua' : 'Eskuragarri'}"
+					styleClass="#{s.sold ? 'badge badge-sold' : 'badge badge-available'}" />
 			</p:column>
 			<p:column>
 				<h:commandButton value="Ikusi">
@@ -36,17 +42,18 @@
 			</p:column>
 		</p:dataTable>
 		<p>
-			<h:commandButton value="Itxi" action="main.xhtml" immediate="true" />
+			<h:commandButton value="Itxi" action="main.xhtml" immediate="true"
+				styleClass="btn-secondary" />
 		</p>
 	</h:form>
-	<p:messages style="color:red" />
+	<p:messages />
 
 	<p:dialog header="Eskaintzaren xehetasunak" widgetVar="saleDlg"
 		modal="true" resizable="false"
 		visible="#{querySales.selected != null}">
 		<h:form>
 			<h:panelGroup>
-				<h:panelGrid columns="2" cellpadding="4"
+				<h:panelGrid columns="2" styleClass="details"
 					rendered="#{querySales.selected != null}">
 					<h:outputText value="Tituloa" />
 					<h:outputText value="#{querySales.selected.title}" />
@@ -63,11 +70,14 @@
 					</h:outputText>
 					<h:outputText value="Salmenta" />
 					<h:outputText
-						value="#{querySales.selected.sold ? 'Saldua' : 'Eskuragarri'}" />
+						value="#{querySales.selected.sold ? 'Saldua' : 'Eskuragarri'}"
+						styleClass="#{querySales.selected.sold ? 'badge badge-sold' : 'badge badge-available'}" />
 				</h:panelGrid>
 				<h:graphicImage url="/sale-images/#{querySales.selected.file}"
+					styleClass="sale-image"
 					rendered="#{querySales.selected != null and not empty querySales.selected.file}" />
 				<h:commandButton value="Erosi" action="#{querySales.buy()}"
+					styleClass="btn-success"
 					rendered="#{userSession.loggedIn and querySales.selected != null and not querySales.selected.sold and querySales.selected.seller.email ne userSession.email}"
 					onclick="if (!confirm('Ziur zaude eskaintza hau erosi nahi duzula?')) return false" />
 			</h:panelGroup>

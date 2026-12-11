@@ -1,13 +1,17 @@
 <!DOCTYPE html>
-<html xmlns="http://www.w3.org/1999/xhtml" xmlns:h="jakarta.faces.html">
+<html xmlns="http://www.w3.org/1999/xhtml" xmlns:h="jakarta.faces.html"
+	xmlns:f="jakarta.faces.core">
 <h:head>
 	<title>Market JSF</title>
+	<f:facet name="last">
+		<h:outputStylesheet library="css" name="style.css" />
+	</f:facet>
 </h:head>
 <h:body>
 	<h2>Aukeratu</h2>
-	<h:outputText value="Kaixo, #{userSession.name}"
+	<h:outputText value="Kaixo, #{userSession.name}" styleClass="welcome"
 		rendered="#{userSession.loggedIn}" />
-	<h:form>
+	<h:form styleClass="menu">
 		<h:commandButton value="Saioa hasi" action="login.xhtml"
 			rendered="#{!userSession.loggedIn}" />
 		<h:commandButton value="Erregistratu" action="register.xhtml"
@@ -19,8 +23,9 @@
 		<h:commandButton value="Nire erosketak" action="myPurchases.xhtml"
 			rendered="#{userSession.loggedIn}" />
 		<h:commandButton value="Saioa itxi" action="#{userSession.logout()}"
-			rendered="#{userSession.loggedIn}" />
+			styleClass="btn-danger" rendered="#{userSession.loggedIn}" />
 	</h:form>
-	<h:messages style="color:red" />
+	<h:messages styleClass="messages" errorClass="msg-error"
+		infoClass="msg-info" />
 </h:body>
 </html>

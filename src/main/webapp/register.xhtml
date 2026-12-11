@@ -3,6 +3,9 @@
 	xmlns:f="jakarta.faces.core">
 <h:head>
 	<title>MarketJSF - Erregistratu</title>
+	<f:facet name="last">
+		<h:outputStylesheet library="css" name="style.css" />
+	</f:facet>
 </h:head>
 <h:body>
 	<h2>Erregistratu</h2>
@@ -33,9 +36,11 @@
 		</table>
 		<p>
 			<h:commandButton value="Erregistratu" action="#{register.register()}" />
-			<h:commandButton value="Itxi" action="main.xhtml" immediate="true" />
+			<h:commandButton value="Itxi" action="main.xhtml" immediate="true"
+				styleClass="btn-secondary" />
 		</p>
-		<h:messages style="color:red" />
+		<h:messages styleClass="messages" errorClass="msg-error"
+			infoClass="msg-info" />
 	</h:form>
 </h:body>
 </html>

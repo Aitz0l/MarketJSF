@@ -1,7 +1,11 @@
 <!DOCTYPE html>
-<html xmlns="http://www.w3.org/1999/xhtml" xmlns:h="jakarta.faces.html">
+<html xmlns="http://www.w3.org/1999/xhtml" xmlns:h="jakarta.faces.html"
+	xmlns:f="jakarta.faces.core">
 <h:head>
 	<title>MarketJSF - Saioa hasi</title>
+	<f:facet name="last">
+		<h:outputStylesheet library="css" name="style.css" />
+	</f:facet>
 </h:head>
 <h:body>
 	<h2>Saioa hasi</h2>
@@ -20,9 +24,11 @@
 		</table>
 		<p>
 			<h:commandButton value="Saioa hasi" action="#{login.login()}" />
-			<h:commandButton value="Itxi" action="main.xhtml" immediate="true" />
+			<h:commandButton value="Itxi" action="main.xhtml" immediate="true"
+				styleClass="btn-secondary" />
 		</p>
-		<h:messages style="color:red" />
+		<h:messages styleClass="messages" errorClass="msg-error"
+			infoClass="msg-info" />
 	</h:form>
 </h:body>
 </html>

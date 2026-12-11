@@ -1,0 +1,308 @@
+/* ===== Aldagaiak ===== */
+:root {
+	--primary: #4f46e5;
+	--primary-dark: #4338ca;
+	--text: #1f2937;
+	--muted: #6b7280;
+	--border: #d1d5db;
+	--success: #16a34a;
+	--success-dark: #15803d;
+	--danger: #dc2626;
+	--danger-dark: #b91c1c;
+}
+
+* {
+	box-sizing: border-box;
+}
+
+/* ===== Orria ===== */
+html {
+	min-height: 100%;
+	background: linear-gradient(135deg, #eef2ff 0%, #e0f2fe 100%);
+	background-attachment: fixed;
+}
+
+body {
+	max-width: 960px;
+	margin: 2rem auto;
+	padding: 1.5rem 2rem 2rem;
+	background: #fff;
+	border-radius: 16px;
+	box-shadow: 0 10px 30px rgba(79, 70, 229, 0.12);
+	font-family: system-ui, -apple-system, "Segoe UI", Roboto, Arial,
+		sans-serif;
+	color: var(--text);
+	line-height: 1.5;
+}
+
+/* Goiko marka */
+body::before {
+	content: "MarketJSF";
+	display: block;
+	margin-bottom: 1.25rem;
+	padding-bottom: 0.75rem;
+	border-bottom: 1px solid var(--border);
+	font-size: 1.1rem;
+	font-weight: 800;
+	letter-spacing: 0.08em;
+	text-transform: uppercase;
+	color: var(--primary);
+}
+
+h2 {
+	margin: 0 0 1.25rem;
+	font-size: 1.6rem;
+}
+
+h3.section {
+	margin: 1.5rem 0 0.75rem;
+	font-size: 1.1rem;
+	color: var(--muted);
+}
+
+/* ===== Formularioak ===== */
+input[type="text"], input[type="password"], textarea, select {
+	width: 100%;
+	padding: 0.55rem 0.75rem;
+	border: 1px solid var(--border);
+	border-radius: 8px;
+	font: inherit;
+	background: #fff;
+}
+
+input[type="text"]:focus, input[type="password"]:focus, textarea:focus,
+	select:focus {
+	outline: none;
+	border-color: var(--primary);
+	box-shadow: 0 0 0 3px rgba(79, 70, 229, 0.2);
+}
+
+textarea {
+	min-height: 90px;
+	resize: vertical;
+}
+
+/* Taulak formularioaren barruan (login, register, createSale) */
+form>table {
+	width: 100%;
+	max-width: 560px;
+	border-collapse: separate;
+	border-spacing: 0 0.75rem;
+}
+
+form>table td:first-child {
+	width: 35%;
+	padding-top: 0.55rem;
+	vertical-align: top;
+	font-weight: 600;
+}
+
+/* Botoien lerroa */
+form>p {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 0.75rem;
+	margin: 1.25rem 0;
+}
+
+/* ===== Botoiak ===== */
+input[type="submit"] {
+	appearance: none;
+	border: 0;
+	border-radius: 8px;
+	padding: 0.6rem 1.1rem;
+	font: inherit;
+	font-weight: 600;
+	color: #fff;
+	background: var(--primary);
+	cursor: pointer;
+	transition: background 0.15s, transform 0.15s;
+}
+
+input[type="submit"]:hover {
+	background: var(--primary-dark);
+	transform: translateY(-1px);
+}
+
+input[type="submit"].btn-secondary {
+	color: var(--text);
+	background: #fff;
+	border: 1px solid var(--border);
+}
+
+input[type="submit"].btn-secondary:hover {
+	background: #f3f4f6;
+}
+
+input[type="submit"].btn-success {
+	background: var(--success);
+}
+
+input[type="submit"].btn-success:hover {
+	background: var(--success-dark);
+}
+
+input[type="submit"].btn-danger {
+	background: var(--danger);
+}
+
+input[type="submit"].btn-danger:hover {
+	background: var(--danger-dark);
+}
+
+/* ===== Menu nagusia ===== */
+.welcome {
+	display: block;
+	margin-bottom: 1.25rem;
+	font-size: 1.1rem;
+	color: var(--muted);
+}
+
+.menu {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 0.75rem;
+}
+
+.menu input[type="submit"] {
+	flex: 1 1 220px;
+	padding: 1rem 1.25rem;
+	font-size: 1.05rem;
+}
+
+/* ===== Bilaketa-barra ===== */
+.searchbar {
+	display: flex;
+	gap: 0.75rem;
+	margin-bottom: 0.5rem;
+}
+
+.searchbar input[type="text"] {
+	flex: 1;
+	width: auto;
+}
+
+/* ===== Mezuak ===== */
+.messages {
+	margin: 1rem 0 0;
+	padding: 0;
+	list-style: none;
+}
+
+.messages li {
+	margin-bottom: 0.5rem;
+	padding: 0.65rem 0.9rem;
+	border-radius: 8px;
+}
+
+.msg-error {
+	color: #991b1b;
+	background: #fef2f2;
+	border: 1px solid #fecaca;
+}
+
+.msg-info {
+	color: #166534;
+	background: #f0fdf4;
+	border: 1px solid #bbf7d0;
+}
+
+/* ===== Etiketak (Saldua / Eskuragarri) ===== */
+.badge {
+	display: inline-block;
+	padding: 0.15rem 0.6rem;
+	border-radius: 999px;
+	font-size: 0.8rem;
+	font-weight: 600;
+}
+
+.badge-available {
+	color: #166534;
+	background: #dcfce7;
+}
+
+.badge-sold {
+	color: #991b1b;
+	background: #fee2e2;
+}
+
+/* ===== Xehetasunak (dialogoa) ===== */
+.details {
+	margin-bottom: 1rem;
+	border-collapse: collapse;
+}
+
+.details td {
+	padding: 0.4rem 1.25rem 0.4rem 0;
+	vertical-align: top;
+}
+
+.details td:first-child {
+	font-weight: 600;
+	color: var(--muted);
+	white-space: nowrap;
+}
+
+.sale-image {
+	display: block;
+	max-width: 260px;
+	max-height: 260px;
+	margin: 0 0 1rem;
+	border-radius: 12px;
+	box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+}
+
+/* ===== PrimeFaces osagaiak ===== */
+.ui-datatable thead th {
+	color: #312e81;
+	background: #eef2ff;
+	border-color: #e0e7ff;
+	font-weight: 700;
+}
+
+.ui-datatable tbody>tr:hover>td {
+	background: #f5f7ff;
+}
+
+.ui-datatable-empty-message td {
+	color: var(--muted);
+}
+
+.ui-datatable input[type="submit"] {
+	padding: 0.3rem 0.8rem;
+	font-size: 0.85rem;
+}
+
+.ui-dialog {
+	border-radius: 14px;
+	overflow: hidden;
+}
+
+.ui-dialog .ui-dialog-titlebar {
+	color: #fff;
+	background: var(--primary);
+}
+
+.ui-dialog .ui-dialog-titlebar .ui-dialog-title, .ui-dialog .ui-dialog-titlebar .ui-dialog-titlebar-icon
+	{
+	color: #fff;
+}
+
+/* ===== Mugikorra ===== */
+@media ( max-width : 640px) {
+	body {
+		margin: 0;
+		padding: 1rem;
+		border-radius: 0;
+	}
+	form>table td {
+		display: block;
+		width: 100%;
+	}
+	form>table td:first-child {
+		padding-top: 0;
+	}
+	.searchbar {
+		flex-direction: column;
+	}
+}

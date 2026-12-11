@@ -6,14 +6,19 @@
 </f:metadata>
 <h:head>
 	<title>MarketJSF - Nire erosketak</title>
+	<f:facet name="last">
+		<h:outputStylesheet library="css" name="style.css" />
+	</f:facet>
 </h:head>
 <h:body>
 	<h2>Nire erosketak</h2>
 	<h:form>
-		<h:inputText value="#{myPurchases.text}" />
-		<h:commandButton value="Bilatu" action="#{myPurchases.search()}" />
+		<h:panelGroup layout="block" styleClass="searchbar">
+			<h:inputText value="#{myPurchases.text}" />
+			<h:commandButton value="Bilatu" action="#{myPurchases.search()}" />
+		</h:panelGroup>
 
-		<p>Erosketak</p>
+		<h3 class="section">Erosketak</h3>
 
 		<p:dataTable var="p" value="#{myPurchases.purchases}"
 			emptyMessage="Ez da erosketarik aurkitu">
@@ -39,17 +44,18 @@
 			</p:column>
 		</p:dataTable>
 		<p>
-			<h:commandButton value="Itxi" action="main.xhtml" immediate="true" />
+			<h:commandButton value="Itxi" action="main.xhtml" immediate="true"
+				styleClass="btn-secondary" />
 		</p>
 	</h:form>
-	<p:messages style="color:red" />
+	<p:messages />
 
 	<p:dialog header="Erosketaren xehetasunak" widgetVar="purchaseDlg"
 		modal="true" resizable="false"
 		visible="#{myPurchases.selected != null}">
 		<h:form>
 			<h:panelGroup>
-				<h:panelGrid columns="2" cellpadding="4"
+				<h:panelGrid columns="2" styleClass="details"
 					rendered="#{myPurchases.selected != null}">
 					<h:outputText value="Tituloa" />
 					<h:outputText value="#{myPurchases.selected.sale.title}" />
@@ -72,6 +78,7 @@
 					</h:outputText>
 				</h:panelGrid>
 				<h:graphicImage url="/sale-images/#{myPurchases.selected.sale.file}"
+					styleClass="sale-image"
 					rendered="#{myPurchases.selected != null and not empty myPurchases.selected.sale.file}" />
 			</h:panelGroup>
 		</h:form>

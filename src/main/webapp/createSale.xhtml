@@ -6,6 +6,9 @@
 </f:metadata>
 <h:head>
 	<title>MarketJSF - Eskaintza sortu</title>
+	<f:facet name="last">
+		<h:outputStylesheet library="css" name="style.css" />
+	</f:facet>
 </h:head>
 <h:body>
 	<h2>Eskaintza sortu</h2>
@@ -43,9 +46,11 @@
 		<p>
 			<h:commandButton value="Sortu Eskaintza"
 				action="#{createSale.createSale()}" />
-			<h:commandButton value="Itxi" action="main.xhtml" immediate="true" />
+			<h:commandButton value="Itxi" action="main.xhtml" immediate="true"
+				styleClass="btn-secondary" />
 		</p>
-		<h:messages style="color:red" />
+		<h:messages styleClass="messages" errorClass="msg-error"
+			infoClass="msg-info" />
 	</h:form>
 </h:body>
 </html>

@@ -41,7 +41,7 @@ public class BLFacadeImplementation implements BLFacade {
 	}
 
 	@Override
-	public Sale createSale(String title, String description, int status, float price, Date pubDate, String sellerEmail,
+	public Sale createSale(String title, String description, int status, Float price, Date pubDate, String sellerEmail,
 			File file) throws ParamNullException, MustBeLaterThanTodayException, SaleAlreadyExistException {
 		return dbManager.createSale(title, description, status, price, pubDate, sellerEmail, file);
 	}

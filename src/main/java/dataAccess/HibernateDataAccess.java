@@ -96,11 +96,11 @@ public class HibernateDataAccess {
 		}
 	}
 
-	public Sale createSale(String title, String description, int status, float price, Date pubDate, String sellerEmail,
+	public Sale createSale(String title, String description, int status, Float price, Date pubDate, String sellerEmail,
 			File file) throws ParamNullException, MustBeLaterThanTodayException, SaleAlreadyExistException {
 		System.out.println(">> HibernateDataAccess: createSale=> title= " + title + " seller=" + sellerEmail);
 
-		if (title == null || description == null || pubDate == null || sellerEmail == null) {
+		if (title == null || description == null || price == null || pubDate == null || sellerEmail == null) {
 			throw new ParamNullException("ERROR, inongo parametrorik ezin da null izan");
 		}
 		if (pubDate.before(UtilDate.trim(new Date()))) {

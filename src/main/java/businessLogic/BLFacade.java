@@ -21,7 +21,7 @@ import exceptions.SaleAlreadySoldException;
  */
 public interface BLFacade {
 
-	public Sale createSale(String title, String description, int status, float price, Date pubDate, String sellerEmail,
+	public Sale createSale(String title, String description, int status, Float price, Date pubDate, String sellerEmail,
 			File file) throws ParamNullException, MustBeLaterThanTodayException, SaleAlreadyExistException;
 
 	public List<Sale> getSales(String desc);

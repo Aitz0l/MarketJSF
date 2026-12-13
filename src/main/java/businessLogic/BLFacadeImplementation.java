@@ -52,6 +52,11 @@ public class BLFacadeImplementation implements BLFacade {
 	}
 
 	@Override
+	public List<Sale> getSalesByStatus(int status) {
+		return dbManager.getSalesByStatus(status);
+	}
+
+	@Override
 	public List<Sale> getPublishedSales(String desc, Date pubDate) {
 		return dbManager.getPublishedSales(desc, pubDate);
 	}

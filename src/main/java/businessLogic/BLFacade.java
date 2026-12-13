@@ -26,6 +26,8 @@ public interface BLFacade {
 
 	public List<Sale> getSales(String desc);
 
+	public List<Sale> getSalesByStatus(int status);
+
 	public List<Sale> getPublishedSales(String desc, Date pubDate);
 
 	public void initializeBD();

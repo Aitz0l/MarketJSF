@@ -157,6 +157,27 @@ public class HibernateDataAccess {
 		}
 	}
 
+	public List<Sale> getSalesByStatus(int status) {
+		System.out.println(">> HibernateDataAccess: getSalesByStatus=> status= " + status);
+		EntityManager em = JPAUtil.getEntityManager();
+		try {
+			em.getTransaction().begin();
+			TypedQuery<Sale> query = em.createQuery(
+					"SELECT s FROM Sale s LEFT JOIN FETCH s.purchase WHERE s.status = :status", Sale.class);
+			query.setParameter("status", status);
+			List<Sale> sales = query.getResultList();
+			em.getTransaction().commit();
+			return sales;
+		} catch (Exception e) {
+			if (em.getTransaction().isActive()) {
+				em.getTransaction().rollback();
+			}
+			throw e;
+		} finally {
+			em.close();
+		}
+	}
+
 	public List<Sale> getPublishedSales(String desc, Date pubDate) {
 		System.out.println(">> HibernateDataAccess: getPublishedSales=> desc= " + desc);
 		EntityManager em = JPAUtil.getEntityManager();

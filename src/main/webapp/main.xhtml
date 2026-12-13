@@ -22,6 +22,8 @@
 			action="querySales.xhtml" />
 		<h:commandButton value="Nire erosketak" action="myPurchases.xhtml"
 			rendered="#{userSession.loggedIn}" />
+		<h:commandButton value="Egoeraren bidez eskaintzak bilatu"
+			action="querySalesByStatus.xhtml" />
 		<h:commandButton value="Saioa itxi" action="#{userSession.logout()}"
 			styleClass="btn-danger" rendered="#{userSession.loggedIn}" />
 	</h:form>

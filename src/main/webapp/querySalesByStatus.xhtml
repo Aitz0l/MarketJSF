@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" xmlns:h="jakarta.faces.html"
+	xmlns:f="jakarta.faces.core" xmlns:p="primefaces">
+<h:head>
+	<title>MarketJSF - Egoeraren bidez eskaintzak bilatu</title>
+	<f:facet name="last">
+		<h:outputStylesheet library="css" name="style.css" />
+	</f:facet>
+</h:head>
+<h:body>
+	<h2>Egoeraren bidez eskaintzak bilatu</h2>
+	<h:form>
+		<table>
+			<tr>
+				<td>Egoera</td>
+				<td><h:selectOneMenu value="#{querySalesByStatus.status}">
+						<f:selectItems value="#{querySalesByStatus.statusList}" var="s"
+							itemValue="#{s.code}" itemLabel="#{s.status}" />
+					</h:selectOneMenu></td>
+				<td><h:commandButton value="Bilatu"
+						action="#{querySalesByStatus.searchByStatus()}" /></td>
+			</tr>
+		</table>
+		<p:dataTable var="s" value="#{querySalesByStatus.sales}"
+			emptyMessage="Ez da eskaintzarik aurkitu">
+			<p:column headerText="Tituloa">
+				<h:outputText value="#{s.title}" />
+			</p:column>
+			<p:column headerText="Prezioa">
+				<h:outputText value="#{s.price}" />
+			</p:column>
+			<p:column headerText="Argitarapen eguna">
+				<h:outputText value="#{s.publicationDate}">
+					<f:convertDateTime pattern="dd-MM-yyyy" />
+				</h:outputText>
+			</p:column>
+			<p:column headerText="Salmenta">
+				<h:outputText value="#{s.sold ? 'Saldua' : 'Eskuragarri'}"
+					styleClass="#{s.sold ? 'badge badge-sold' : 'badge badge-available'}" />
+			</p:column>
+			<p:column>
+				<h:commandButton value="Ikusi">
+					<f:setPropertyActionListener value="#{s}"
+						target="#{querySalesByStatus.selected}" />
+				</h:commandButton>
+			</p:column>
+		</p:dataTable>
+		<p>
+			<h:commandButton value="Itxi" action="main.xhtml" immediate="true"
+				styleClass="btn-secondary" />
+		</p>
+	</h:form>
+	<p:messages />
+
+	<p:dialog header="Eskaintzaren xehetasunak" widgetVar="saleDlg"
+		modal="true" resizable="false"
+		visible="#{querySalesByStatus.selected != null}">
+		<h:form>
+			<h:panelGroup>
+				<h:panelGrid columns="2" styleClass="details"
+					rendered="#{querySalesByStatus.selected != null}">
+					<h:outputText value="Tituloa" />
+					<h:outputText value="#{querySalesByStatus.selected.title}" />
+					<h:outputText value="Deskripzioa" />
+					<h:outputText value="#{querySalesByStatus.selected.description}" />
+					<h:outputText value="Prezioa" />
+					<h:outputText value="#{querySalesByStatus.selected.price}" />
+					<h:outputText value="Egoera" />
+					<h:outputText
+						value="#{querySalesByStatus.statusText(querySalesByStatus.selected.status)}" />
+					<h:outputText value="Argitarapen eguna" />
+					<h:outputText
+						value="#{querySalesByStatus.selected.publicationDate}">
+						<f:convertDateTime pattern="dd-MM-yyyy" />
+					</h:outputText>
+					<h:outputText value="Salmenta" />
+					<h:outputText
+						value="#{querySalesByStatus.selected.sold ? 'Saldua' : 'Eskuragarri'}"
+						styleClass="#{querySalesByStatus.selected.sold ? 'badge badge-sold' : 'badge badge-available'}" />
+				</h:panelGrid>
+				<h:graphicImage
+					url="/sale-images/#{querySalesByStatus.selected.file}"
+					styleClass="sale-image"
+					rendered="#{querySalesByStatus.selected != null and not empty querySalesByStatus.selected.file}" />
+				<h:commandButton value="Erosi" action="#{querySalesByStatus.buy()}"
+					styleClass="btn-success"
+					rendered="#{userSession.loggedIn and querySalesByStatus.selected != null and not querySalesByStatus.selected.sold and querySalesByStatus.selected.seller.email ne userSession.email}"
+					onclick="if (!confirm('Ziur zaude eskaintza hau erosi nahi duzula?')) return false" />
+			</h:panelGroup>
+		</h:form>
+	</p:dialog>
+</h:body>
+</html>

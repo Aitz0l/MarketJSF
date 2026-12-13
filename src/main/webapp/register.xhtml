@@ -19,7 +19,8 @@
 			<tr>
 				<td>Emaila</td>
 				<td><h:inputText value="#{register.email}" required="true"
-						requiredMessage="Emaila beharrezkoa da">
+						requiredMessage="Emaila beharrezkoa da"
+						validatorMessage="Sartu baliozko email helbide bat">
 						<f:validateRegex pattern="[^@\s]+@[^@\s]+\.[^@\s]+" />
 					</h:inputText></td>
 			</tr>
